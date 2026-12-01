@@ -1,0 +1,9 @@
+Alembic migrations for the Novy backend.
+
+Create a revision:
+
+    alembic revision --autogenerate -m "describe change"
+
+Review every generated migration manually before committing it. Apply:
+
+    alembic upgrade head

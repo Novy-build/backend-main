@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "summary": "A compact task tracker with list, creation, and record detail screens.",
+  "collections": [
+    {
+      "key": "tasks",
+      "name": "Tasks",
+      "fields": [
+        {"key": "title", "label": "Title", "type": "text", "required": true},
+        {"key": "description", "label": "Description", "type": "text", "required": true},
+        {"key": "due_date", "label": "Due date", "type": "date", "required": false},
+        {"key": "completed", "label": "Completed", "type": "boolean", "required": false}
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "key": "home",
+      "name": "Tasks",
+      "path": "/",
+      "components": [
+        {"key": "eyebrow", "type": "text", "text": "YOUR TASKS", "level": "body"},
+        {"key": "heading", "type": "text", "text": "Things to do", "level": "display"},
+        {
+          "key": "task_list",
+          "type": "list",
+          "collectionKey": "tasks",
+          "displayFieldKeys": ["title", "description"],
+          "emptyText": "No tasks yet",
+          "items": [
+            {"key": "task_row", "fieldKey": "title", "onSelectScreenKey": "detail"}
+          ],
+          "dividerColor": "border",
+          "dividerThickness": 1
+        },
+        {"key": "add_task", "type": "button", "label": "Add task", "icon": "plus"}
+      ],
+      "workflows": [
+        {
+          "key": "open_create",
+          "name": "Open task form",
+          "triggerComponentKey": "add_task",
+          "event": "click",
+          "actions": [{"type": "navigate", "targetScreenKey": "create"}]
+        }
+      ]
+    },
+    {
+      "key": "create",
+      "name": "Add task",
+      "path": "/tasks/new",
+      "components": [
+        {"key": "create_eyebrow", "type": "text", "text": "NEW TASK", "level": "body"},
+        {"key": "create_heading", "type": "text", "text": "What needs doing?", "level": "display"},
+        {"key": "task_title", "type": "input", "label": "Title", "placeholder": "Task title"},
+        {"key": "task_description", "type": "input", "label": "Description", "placeholder": "Add details", "multiline": true},
+        {"key": "task_due", "type": "input", "label": "Due date", "placeholder": "Choose a date", "inputType": "date"},
+        {"key": "save_task", "type": "button", "label": "Save task", "icon": "save"}
+      ],
+      "workflows": [
+        {
+          "key": "create_task",
+          "name": "Create task",
+          "triggerComponentKey": "save_task",
+          "event": "click",
+          "conditions": [
+            {"componentKey": "task_title", "operator": "is-not-empty"},
+            {"componentKey": "task_description", "operator": "is-not-empty"}
+          ],
+          "actions": [
+            {
+              "type": "insert-record",
+              "collectionKey": "tasks",
+              "values": {
+                "title": {"source": "component", "componentKey": "task_title"},
+                "description": {"source": "component", "componentKey": "task_description"},
+                "due_date": {"source": "component", "componentKey": "task_due"},
+                "completed": {"source": "literal", "value": "false"}
+              }
+            },
+            {"type": "navigate", "targetScreenKey": "home"}
+          ]
+        }
+      ]
+    },
+    {
+      "key": "detail",
+      "name": "Task detail",
+      "path": "/tasks/:taskId",
+      "routeParameters": [{"name": "taskId", "collectionKey": "tasks"}],
+      "components": [
+        {"key": "detail_eyebrow", "type": "text", "text": "TASK DETAIL", "level": "body"},
+        {"key": "detail_heading", "type": "text", "text": "Task", "level": "display"},
+        {"key": "back", "type": "button", "label": "Back to tasks", "variant": "text", "icon": "arrow-left"}
+      ],
+      "recordFields": [
+        {"key": "record_title", "fieldKey": "title"},
+        {"key": "record_description", "fieldKey": "description"},
+        {"key": "record_due", "fieldKey": "due_date"}
+      ],
+      "workflows": [
+        {
+          "key": "back_home",
+          "name": "Back to tasks",
+          "triggerComponentKey": "back",
+          "event": "click",
+          "actions": [{"type": "navigate", "targetScreenKey": "home"}]
+        }
+      ]
+    }
+  ],
+  "design": {
+    "style": "editorial",
+    "palette": "monochrome",
+    "typography": "modern-sans",
+    "radius": "sharp",
+    "density": "compact",
+    "fieldStyle": "underline",
+    "horizontalAlignment": "start",
+    "verticalAlignment": "start",
+    "surface": "plain"
+  }
+}

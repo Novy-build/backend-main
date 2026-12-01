@@ -1,0 +1,1097 @@
+{
+  "document": {
+    "schemaVersion": 14,
+    "id": "project_phase0_task_board",
+    "name": "Task Board Baseline",
+    "projectType": "app",
+    "createdAt": "2026-11-24T00:00:00Z",
+    "updatedAt": "2026-11-24T00:00:00Z",
+    "designSystem": {
+      "colors": {
+        "primary": "#171717",
+        "accent": "#525252",
+        "canvas": "#f7f7f6",
+        "surface": "#ffffff",
+        "surfaceElevated": "#ffffff",
+        "text": "#171717",
+        "textMuted": "#5f5f5f",
+        "border": "#dededb",
+        "success": "#087f5b",
+        "warning": "#a95b08",
+        "danger": "#c0263d"
+      },
+      "darkColors": {
+        "primary": "#f5f5f5",
+        "accent": "#d4d4d4",
+        "canvas": "#0d0d0d",
+        "surface": "#181818",
+        "surfaceElevated": "#242424",
+        "text": "#f5f5f5",
+        "textMuted": "#bdbdbd",
+        "border": "#383838",
+        "success": "#6ee7b7",
+        "warning": "#fbbf69",
+        "danger": "#fda4af"
+      },
+      "typography": {
+        "bodyFontFamily": "Inter Variable, Inter, system-ui, sans-serif",
+        "headingFontFamily": "Inter Variable, Inter, system-ui, sans-serif"
+      },
+      "radii": {
+        "small": 2.0,
+        "medium": 4.0,
+        "large": 8.0,
+        "pill": 999.0
+      },
+      "styles": [
+        {
+          "id": "assistant_style_primary_button",
+          "name": "Primary action",
+          "componentType": "button",
+          "appearance": {
+            "backgroundColor": "#171717",
+            "textColor": "#ffffff",
+            "borderColor": "#171717",
+            "borderStyle": "solid",
+            "borderWidth": 1.0,
+            "borderRadius": 4.0,
+            "dark": {
+              "backgroundColor": "#f5f5f5",
+              "textColor": "#0d0d0d",
+              "borderColor": "#f5f5f5"
+            }
+          },
+          "textStyle": {
+            "fontWeight": "semibold"
+          }
+        },
+        {
+          "id": "assistant_style_secondary_button",
+          "name": "Secondary action",
+          "componentType": "button",
+          "appearance": {
+            "backgroundColor": "transparent",
+            "textColor": "#171717",
+            "borderColor": "#dededb",
+            "borderStyle": "solid",
+            "borderWidth": 1.0,
+            "borderRadius": 4.0,
+            "dark": {
+              "backgroundColor": "transparent",
+              "textColor": "#f5f5f5",
+              "borderColor": "#383838"
+            }
+          },
+          "textStyle": {
+            "fontWeight": "medium"
+          }
+        },
+        {
+          "id": "assistant_style_tertiary_button",
+          "name": "Tertiary action",
+          "componentType": "button",
+          "appearance": {
+            "backgroundColor": "transparent",
+            "textColor": "#171717",
+            "borderStyle": "none",
+            "borderWidth": 0.0,
+            "borderRadius": 2.0,
+            "dark": {
+              "backgroundColor": "transparent",
+              "textColor": "#f5f5f5"
+            }
+          },
+          "textStyle": {
+            "fontWeight": "medium"
+          }
+        },
+        {
+          "id": "assistant_style_input",
+          "name": "Form field",
+          "componentType": "input",
+          "appearance": {
+            "backgroundColor": "#ffffff",
+            "textColor": "#171717",
+            "borderColor": "#dededb",
+            "borderStyle": "solid",
+            "borderWidth": 1.0,
+            "borderRadius": 2.0,
+            "dark": {
+              "backgroundColor": "#181818",
+              "textColor": "#f5f5f5",
+              "borderColor": "#383838"
+            }
+          }
+        },
+        {
+          "id": "assistant_style_list",
+          "name": "Collection surface",
+          "componentType": "listview",
+          "appearance": {
+            "backgroundColor": "#ffffff",
+            "textColor": "#171717",
+            "borderColor": "#dededb",
+            "borderStyle": "solid",
+            "borderWidth": 1.0,
+            "borderRadius": 8.0,
+            "boxShadows": [
+              {
+                "x": 0.0,
+                "y": 18.0,
+                "blur": 44.0,
+                "spread": -24.0,
+                "color": "#11182733"
+              }
+            ],
+            "clipContent": true,
+            "dark": {
+              "backgroundColor": "#242424",
+              "textColor": "#f5f5f5",
+              "borderColor": "#383838"
+            }
+          }
+        },
+        {
+          "id": "assistant_style_section",
+          "name": "Page section",
+          "componentType": "column",
+          "appearance": {
+            "backgroundColor": "#f7f7f6",
+            "textColor": "#171717",
+            "borderStyle": "none",
+            "dark": {
+              "backgroundColor": "#0d0d0d",
+              "textColor": "#f5f5f5"
+            }
+          }
+        }
+      ]
+    },
+    "screens": [
+      {
+        "id": "assistant_screen_74709a08f7d574b778ac",
+        "name": "Tasks",
+        "path": "/",
+        "appearance": {
+          "backgroundColor": "#f7f7f6",
+          "textColor": "#171717",
+          "dark": {
+            "backgroundColor": "#0d0d0d",
+            "textColor": "#f5f5f5"
+          }
+        },
+        "nodes": [
+          {
+            "id": "assistant_node_d02a9931a1dfb2864d5b",
+            "x": 24.0,
+            "y": 24.0,
+            "w": 342.0,
+            "h": 32.0,
+            "responsive": {
+              "tablet": {
+                "x": 64.0,
+                "w": 640.0,
+                "h": 32.0
+              },
+              "desktop": {
+                "x": 120.0,
+                "w": 960.0,
+                "h": 32.0
+              }
+            },
+            "type": "text",
+            "props": {
+              "text": "YOUR TASKS",
+              "level": "body",
+              "fontSize": 16.0,
+              "lineHeight": 1.25
+            }
+          },
+          {
+            "id": "assistant_node_74bfaad26b8a425a4c40",
+            "x": 24.0,
+            "y": 64.0,
+            "w": 342.0,
+            "h": 56.0,
+            "responsive": {
+              "tablet": {
+                "x": 64.0,
+                "w": 640.0,
+                "h": 56.0
+              },
+              "desktop": {
+                "x": 120.0,
+                "w": 960.0,
+                "h": 56.0
+              }
+            },
+            "type": "text",
+            "props": {
+              "text": "Things to do",
+              "level": "display",
+              "fontSize": 32.0,
+              "fontWeight": "bold",
+              "lineHeight": 1.25
+            }
+          },
+          {
+            "id": "assistant_node_d3ead0e404f5e2a3c580",
+            "styleId": "assistant_style_list",
+            "x": 24.0,
+            "y": 128.0,
+            "w": 342.0,
+            "h": 320.0,
+            "responsive": {
+              "tablet": {
+                "x": 64.0,
+                "w": 640.0
+              },
+              "desktop": {
+                "x": 120.0,
+                "w": 960.0
+              }
+            },
+            "type": "listview",
+            "props": {
+              "emptyText": "No tasks yet",
+              "showDividers": true,
+              "scrollDirection": "vertical",
+              "crossAxisAlignment": "stretch",
+              "gap": 0.0,
+              "padding": {
+                "mode": "all",
+                "top": 0.0,
+                "right": 0.0,
+                "bottom": 0.0,
+                "left": 0.0
+              },
+              "itemSpacing": 10.0,
+              "itemBorderRadius": 12.0,
+              "dividerColor": "#dededb",
+              "dividerThickness": 1.0,
+              "dataSource": {
+                "kind": "static",
+                "fields": [
+                  {
+                    "id": "assistant_field_f572fadb5de68d6192b0",
+                    "label": "title",
+                    "type": "text"
+                  },
+                  {
+                    "id": "assistant_field_c506f6aa5c34d442dc27",
+                    "label": "description",
+                    "type": "text"
+                  }
+                ],
+                "items": []
+              }
+            },
+            "children": [
+              {
+                "id": "assistant_node_2068db861451ec0ac70f",
+                "x": 14.0,
+                "y": 10.0,
+                "w": 314.0,
+                "h": 26.0,
+                "bindings": [
+                  {
+                    "target": "text.content",
+                    "value": {
+                      "source": "list-item",
+                      "fieldId": "assistant_field_f572fadb5de68d6192b0"
+                    }
+                  }
+                ],
+                "type": "text",
+                "props": {
+                  "text": "Title",
+                  "level": "title",
+                  "fontSize": 16.0,
+                  "fontWeight": "semibold"
+                }
+              }
+            ]
+          },
+          {
+            "id": "assistant_node_db8731f2ce18c17d7aa4",
+            "styleId": "assistant_style_primary_button",
+            "x": 24.0,
+            "y": 456.0,
+            "w": 200.0,
+            "h": 44.0,
+            "responsive": {
+              "tablet": {
+                "x": 64.0,
+                "w": 200.0
+              },
+              "desktop": {
+                "x": 120.0,
+                "w": 200.0
+              }
+            },
+            "type": "button",
+            "props": {
+              "label": "Add task",
+              "variant": "solid",
+              "icon": "plus"
+            }
+          }
+        ],
+        "behaviors": [
+          {
+            "id": "assistant_behavior_6751df56358a5c401f6a",
+            "name": "Open task form",
+            "event": "click",
+            "graphId": "assistant_graph_6751df56358a5c401f6a",
+            "targetNodeId": "assistant_node_db8731f2ce18c17d7aa4"
+          },
+          {
+            "id": "assistant_behavior_904d41b00fb8b70a887a",
+            "name": "Load task_list",
+            "event": "load",
+            "graphId": "assistant_graph_904d41b00fb8b70a887a",
+            "targetNodeId": "assistant_node_d3ead0e404f5e2a3c580"
+          },
+          {
+            "id": "assistant_behavior_185cbf3ce816533e801f",
+            "name": "Open title",
+            "event": "click",
+            "graphId": "assistant_graph_185cbf3ce816533e801f",
+            "targetNodeId": "assistant_node_2068db861451ec0ac70f"
+          }
+        ],
+        "logicGraphs": [
+          {
+            "id": "assistant_graph_6751df56358a5c401f6a",
+            "name": "Open task form",
+            "sourceNodeId": "assistant_node_db8731f2ce18c17d7aa4",
+            "nodes": [
+              {
+                "kind": "trigger",
+                "id": "assistant_logic_54d5ad579c96781cc507",
+                "event": "click",
+                "position": {
+                  "x": 80.0,
+                  "y": 160.0
+                }
+              },
+              {
+                "kind": "action",
+                "id": "assistant_logic_d21c4780b64367d50c6e",
+                "payload": {
+                  "type": "navigate",
+                  "targetScreenId": "assistant_screen_59e9f1e3fd4a9b2aeb88"
+                },
+                "position": {
+                  "x": 544.0,
+                  "y": 160.0
+                }
+              }
+            ],
+            "edges": [
+              {
+                "id": "assistant_edge_256d477fff5c2a9d94df",
+                "fromNodeId": "assistant_logic_54d5ad579c96781cc507",
+                "fromPort": "next",
+                "toNodeId": "assistant_logic_d21c4780b64367d50c6e",
+                "toPort": "in"
+              }
+            ]
+          },
+          {
+            "id": "assistant_graph_904d41b00fb8b70a887a",
+            "name": "Load task_list",
+            "sourceNodeId": "assistant_node_d3ead0e404f5e2a3c580",
+            "nodes": [
+              {
+                "kind": "trigger",
+                "id": "assistant_logic_a90f847fce72a3d7b6d9",
+                "event": "load",
+                "position": {
+                  "x": 80.0,
+                  "y": 160.0
+                }
+              },
+              {
+                "kind": "action",
+                "id": "assistant_logic_647a8f8bbe2a97ff4ecb",
+                "payload": {
+                  "type": "load-list-items",
+                  "targetNodeId": "assistant_node_d3ead0e404f5e2a3c580",
+                  "collectionId": "assistant_collection_cc5a9c2a3012eeb9c19f",
+                  "fields": [
+                    {
+                      "id": "assistant_field_f572fadb5de68d6192b0",
+                      "label": "title",
+                      "type": "text"
+                    },
+                    {
+                      "id": "assistant_field_c506f6aa5c34d442dc27",
+                      "label": "description",
+                      "type": "text"
+                    }
+                  ]
+                },
+                "position": {
+                  "x": 312.0,
+                  "y": 160.0
+                }
+              }
+            ],
+            "edges": [
+              {
+                "id": "assistant_edge_904d41b00fb8b70a887a",
+                "fromNodeId": "assistant_logic_a90f847fce72a3d7b6d9",
+                "fromPort": "next",
+                "toNodeId": "assistant_logic_647a8f8bbe2a97ff4ecb",
+                "toPort": "in"
+              }
+            ]
+          },
+          {
+            "id": "assistant_graph_185cbf3ce816533e801f",
+            "name": "Open title",
+            "sourceNodeId": "assistant_node_2068db861451ec0ac70f",
+            "nodes": [
+              {
+                "kind": "trigger",
+                "id": "assistant_logic_2a787bf2b2523ac9e82d",
+                "event": "click",
+                "position": {
+                  "x": 80.0,
+                  "y": 160.0
+                }
+              },
+              {
+                "kind": "action",
+                "id": "assistant_logic_f3dca17419df72cedccd",
+                "payload": {
+                  "type": "navigate",
+                  "targetScreenId": "assistant_screen_01cf0879922fa7d2f3c3",
+                  "recordContext": {
+                    "collectionId": "assistant_collection_cc5a9c2a3012eeb9c19f",
+                    "recordId": ""
+                  }
+                },
+                "inputMappings": {
+                  "$recordId": {
+                    "source": "list-item",
+                    "fieldId": "$id"
+                  }
+                },
+                "position": {
+                  "x": 312.0,
+                  "y": 160.0
+                }
+              }
+            ],
+            "edges": [
+              {
+                "id": "assistant_edge_7c92dec941a2b65876ad",
+                "fromNodeId": "assistant_logic_2a787bf2b2523ac9e82d",
+                "fromPort": "next",
+                "toNodeId": "assistant_logic_f3dca17419df72cedccd",
+                "toPort": "in"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "assistant_screen_59e9f1e3fd4a9b2aeb88",
+        "name": "Add task",
+        "path": "/tasks/new",
+        "appearance": {
+          "backgroundColor": "#f7f7f6",
+          "textColor": "#171717",
+          "dark": {
+            "backgroundColor": "#0d0d0d",
+            "textColor": "#f5f5f5"
+          }
+        },
+        "nodes": [
+          {
+            "id": "assistant_node_caed1769f07c9995d1fc",
+            "x": 24.0,
+            "y": 24.0,
+            "w": 342.0,
+            "h": 32.0,
+            "responsive": {
+              "tablet": {
+                "x": 64.0,
+                "w": 640.0,
+                "h": 32.0
+              },
+              "desktop": {
+                "x": 280.0,
+                "w": 640.0,
+                "h": 32.0
+              }
+            },
+            "type": "text",
+            "props": {
+              "text": "NEW TASK",
+              "level": "body",
+              "fontSize": 16.0,
+              "lineHeight": 1.25
+            }
+          },
+          {
+            "id": "assistant_node_cc80a0c7619519c19d08",
+            "x": 24.0,
+            "y": 64.0,
+            "w": 342.0,
+            "h": 56.0,
+            "responsive": {
+              "tablet": {
+                "x": 64.0,
+                "w": 640.0,
+                "h": 56.0
+              },
+              "desktop": {
+                "x": 280.0,
+                "w": 640.0,
+                "h": 56.0
+              }
+            },
+            "type": "text",
+            "props": {
+              "text": "What needs doing?",
+              "level": "display",
+              "fontSize": 32.0,
+              "fontWeight": "bold",
+              "lineHeight": 1.25
+            }
+          },
+          {
+            "id": "assistant_node_75d07f787a6d56dc288b",
+            "styleId": "assistant_style_input",
+            "x": 24.0,
+            "y": 128.0,
+            "w": 342.0,
+            "h": 56.0,
+            "responsive": {
+              "tablet": {
+                "x": 64.0,
+                "w": 640.0
+              },
+              "desktop": {
+                "x": 280.0,
+                "w": 640.0
+              }
+            },
+            "type": "input",
+            "props": {
+              "label": "Title",
+              "placeholder": "Task title",
+              "inputType": "text",
+              "multiline": false,
+              "fieldStyle": "underline"
+            }
+          },
+          {
+            "id": "assistant_node_aecd2f8eab9f54b34ef6",
+            "styleId": "assistant_style_input",
+            "x": 24.0,
+            "y": 192.0,
+            "w": 342.0,
+            "h": 96.0,
+            "responsive": {
+              "tablet": {
+                "x": 64.0,
+                "w": 640.0
+              },
+              "desktop": {
+                "x": 280.0,
+                "w": 640.0
+              }
+            },
+            "type": "input",
+            "props": {
+              "label": "Description",
+              "placeholder": "Add details",
+              "inputType": "text",
+              "multiline": true,
+              "fieldStyle": "underline"
+            }
+          },
+          {
+            "id": "assistant_node_c3273da4f305cdac524e",
+            "styleId": "assistant_style_input",
+            "x": 24.0,
+            "y": 296.0,
+            "w": 342.0,
+            "h": 56.0,
+            "responsive": {
+              "tablet": {
+                "x": 64.0,
+                "w": 640.0
+              },
+              "desktop": {
+                "x": 280.0,
+                "w": 640.0
+              }
+            },
+            "type": "input",
+            "props": {
+              "label": "Due date",
+              "placeholder": "Choose a date",
+              "inputType": "date",
+              "multiline": false,
+              "fieldStyle": "underline"
+            }
+          },
+          {
+            "id": "assistant_node_4c100b6f7ba9a6578ccf",
+            "styleId": "assistant_style_primary_button",
+            "x": 24.0,
+            "y": 360.0,
+            "w": 200.0,
+            "h": 44.0,
+            "responsive": {
+              "tablet": {
+                "x": 64.0,
+                "w": 200.0
+              },
+              "desktop": {
+                "x": 280.0,
+                "w": 200.0
+              }
+            },
+            "type": "button",
+            "props": {
+              "label": "Save task",
+              "variant": "solid",
+              "icon": "save"
+            }
+          }
+        ],
+        "behaviors": [
+          {
+            "id": "assistant_behavior_1615689a2c1305c66b0c",
+            "name": "Create task",
+            "event": "click",
+            "graphId": "assistant_graph_1615689a2c1305c66b0c",
+            "targetNodeId": "assistant_node_4c100b6f7ba9a6578ccf"
+          }
+        ],
+        "logicGraphs": [
+          {
+            "id": "assistant_graph_1615689a2c1305c66b0c",
+            "name": "Create task",
+            "sourceNodeId": "assistant_node_4c100b6f7ba9a6578ccf",
+            "nodes": [
+              {
+                "kind": "trigger",
+                "id": "assistant_logic_3c1964a0a6475d212e48",
+                "event": "click",
+                "position": {
+                  "x": 80.0,
+                  "y": 160.0
+                }
+              },
+              {
+                "kind": "condition",
+                "id": "assistant_logic_2c6c26f5cc3d7f82ea4f",
+                "position": {
+                  "x": 312.0,
+                  "y": 160.0
+                },
+                "left": {
+                  "source": "component",
+                  "nodeId": "assistant_node_75d07f787a6d56dc288b",
+                  "property": "value"
+                },
+                "operator": "is-not-empty",
+                "compareValue": ""
+              },
+              {
+                "kind": "condition",
+                "id": "assistant_logic_fbc270e3cc28500e7e70",
+                "position": {
+                  "x": 312.0,
+                  "y": 160.0
+                },
+                "left": {
+                  "source": "component",
+                  "nodeId": "assistant_node_aecd2f8eab9f54b34ef6",
+                  "property": "value"
+                },
+                "operator": "is-not-empty",
+                "compareValue": ""
+              },
+              {
+                "kind": "action",
+                "id": "assistant_logic_404877e6cc69463fbdff",
+                "payload": {
+                  "type": "insert-record",
+                  "collectionId": "assistant_collection_cc5a9c2a3012eeb9c19f",
+                  "values": {
+                    "assistant_field_3c4c6456f54536a344f4": "false"
+                  }
+                },
+                "inputMappings": {
+                  "assistant_field_f572fadb5de68d6192b0": {
+                    "source": "component",
+                    "nodeId": "assistant_node_75d07f787a6d56dc288b",
+                    "property": "value"
+                  },
+                  "assistant_field_c506f6aa5c34d442dc27": {
+                    "source": "component",
+                    "nodeId": "assistant_node_aecd2f8eab9f54b34ef6",
+                    "property": "value"
+                  },
+                  "assistant_field_1464b5a27b16256e67e5": {
+                    "source": "component",
+                    "nodeId": "assistant_node_c3273da4f305cdac524e",
+                    "property": "value"
+                  }
+                },
+                "position": {
+                  "x": 544.0,
+                  "y": 160.0
+                }
+              },
+              {
+                "kind": "action",
+                "id": "assistant_logic_b673bf689cc222444922",
+                "payload": {
+                  "type": "navigate",
+                  "targetScreenId": "assistant_screen_74709a08f7d574b778ac"
+                },
+                "position": {
+                  "x": 776.0,
+                  "y": 160.0
+                }
+              }
+            ],
+            "edges": [
+              {
+                "id": "assistant_edge_f8c1dc0a7ad9bdd0480a",
+                "fromNodeId": "assistant_logic_3c1964a0a6475d212e48",
+                "fromPort": "next",
+                "toNodeId": "assistant_logic_2c6c26f5cc3d7f82ea4f",
+                "toPort": "in"
+              },
+              {
+                "id": "assistant_edge_f8c1dc0a7ad9bdd0480a",
+                "fromNodeId": "assistant_logic_2c6c26f5cc3d7f82ea4f",
+                "fromPort": "true",
+                "toNodeId": "assistant_logic_fbc270e3cc28500e7e70",
+                "toPort": "in"
+              },
+              {
+                "id": "assistant_edge_bafe2ff90477a8066a67",
+                "fromNodeId": "assistant_logic_fbc270e3cc28500e7e70",
+                "fromPort": "true",
+                "toNodeId": "assistant_logic_404877e6cc69463fbdff",
+                "toPort": "in"
+              },
+              {
+                "id": "assistant_edge_e33764c3f6f70930f2b0",
+                "fromNodeId": "assistant_logic_404877e6cc69463fbdff",
+                "fromPort": "success",
+                "toNodeId": "assistant_logic_b673bf689cc222444922",
+                "toPort": "in"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "assistant_screen_01cf0879922fa7d2f3c3",
+        "name": "Task detail",
+        "path": "/tasks/:taskId",
+        "routeParameters": [
+          {
+            "name": "taskId",
+            "source": {
+              "kind": "record-id",
+              "collectionId": "assistant_collection_cc5a9c2a3012eeb9c19f",
+              "identifierKey": "taskId"
+            }
+          }
+        ],
+        "appearance": {
+          "backgroundColor": "#f7f7f6",
+          "textColor": "#171717",
+          "dark": {
+            "backgroundColor": "#0d0d0d",
+            "textColor": "#f5f5f5"
+          }
+        },
+        "nodes": [
+          {
+            "id": "assistant_node_f85a3af49627b225ce5e",
+            "x": 24.0,
+            "y": 24.0,
+            "w": 342.0,
+            "h": 32.0,
+            "responsive": {
+              "tablet": {
+                "x": 64.0,
+                "w": 640.0,
+                "h": 32.0
+              },
+              "desktop": {
+                "x": 280.0,
+                "w": 640.0,
+                "h": 32.0
+              }
+            },
+            "type": "text",
+            "props": {
+              "text": "TASK DETAIL",
+              "level": "body",
+              "fontSize": 16.0,
+              "lineHeight": 1.25
+            }
+          },
+          {
+            "id": "assistant_node_37c3943043641aa6b42b",
+            "x": 24.0,
+            "y": 64.0,
+            "w": 342.0,
+            "h": 56.0,
+            "responsive": {
+              "tablet": {
+                "x": 64.0,
+                "w": 640.0,
+                "h": 56.0
+              },
+              "desktop": {
+                "x": 280.0,
+                "w": 640.0,
+                "h": 56.0
+              }
+            },
+            "type": "text",
+            "props": {
+              "text": "Task",
+              "level": "display",
+              "fontSize": 32.0,
+              "fontWeight": "bold",
+              "lineHeight": 1.25
+            }
+          },
+          {
+            "id": "assistant_node_e633aed1eba4a7658d26",
+            "styleId": "assistant_style_tertiary_button",
+            "x": 24.0,
+            "y": 128.0,
+            "w": 200.0,
+            "h": 44.0,
+            "responsive": {
+              "tablet": {
+                "x": 64.0,
+                "w": 200.0
+              },
+              "desktop": {
+                "x": 280.0,
+                "w": 200.0
+              }
+            },
+            "type": "button",
+            "props": {
+              "label": "Back to tasks",
+              "variant": "text",
+              "icon": "arrow-left"
+            }
+          },
+          {
+            "id": "assistant_node_5279dc0d58569103dc7f",
+            "x": 24.0,
+            "y": 180.0,
+            "w": 342.0,
+            "h": 48.0,
+            "responsive": {
+              "tablet": {
+                "x": 64.0,
+                "w": 640.0,
+                "h": 48.0
+              },
+              "desktop": {
+                "x": 280.0,
+                "w": 640.0,
+                "h": 48.0
+              }
+            },
+            "bindings": [
+              {
+                "target": "text.content",
+                "value": {
+                  "source": "list-item",
+                  "fieldId": "assistant_field_f572fadb5de68d6192b0"
+                }
+              }
+            ],
+            "type": "text",
+            "props": {
+              "text": "title",
+              "level": "body",
+              "lineHeight": 1.25
+            }
+          },
+          {
+            "id": "assistant_node_48b3a8903bcd1eab338d",
+            "x": 24.0,
+            "y": 244.0,
+            "w": 342.0,
+            "h": 48.0,
+            "responsive": {
+              "tablet": {
+                "x": 64.0,
+                "w": 640.0,
+                "h": 48.0
+              },
+              "desktop": {
+                "x": 280.0,
+                "w": 640.0,
+                "h": 48.0
+              }
+            },
+            "bindings": [
+              {
+                "target": "text.content",
+                "value": {
+                  "source": "list-item",
+                  "fieldId": "assistant_field_c506f6aa5c34d442dc27"
+                }
+              }
+            ],
+            "type": "text",
+            "props": {
+              "text": "description",
+              "level": "body",
+              "lineHeight": 1.25
+            }
+          },
+          {
+            "id": "assistant_node_9bfbc7cfdd2550b08ad2",
+            "x": 24.0,
+            "y": 308.0,
+            "w": 342.0,
+            "h": 48.0,
+            "responsive": {
+              "tablet": {
+                "x": 64.0,
+                "w": 640.0,
+                "h": 48.0
+              },
+              "desktop": {
+                "x": 280.0,
+                "w": 640.0,
+                "h": 48.0
+              }
+            },
+            "bindings": [
+              {
+                "target": "text.content",
+                "value": {
+                  "source": "list-item",
+                  "fieldId": "assistant_field_1464b5a27b16256e67e5"
+                }
+              }
+            ],
+            "type": "text",
+            "props": {
+              "text": "due_date",
+              "level": "body",
+              "lineHeight": 1.25
+            }
+          }
+        ],
+        "behaviors": [
+          {
+            "id": "assistant_behavior_ac82bd2ec5a9a1e93162",
+            "name": "Back to tasks",
+            "event": "click",
+            "graphId": "assistant_graph_ac82bd2ec5a9a1e93162",
+            "targetNodeId": "assistant_node_e633aed1eba4a7658d26"
+          }
+        ],
+        "logicGraphs": [
+          {
+            "id": "assistant_graph_ac82bd2ec5a9a1e93162",
+            "name": "Back to tasks",
+            "sourceNodeId": "assistant_node_e633aed1eba4a7658d26",
+            "nodes": [
+              {
+                "kind": "trigger",
+                "id": "assistant_logic_108937d1ac2cb05e1016",
+                "event": "click",
+                "position": {
+                  "x": 80.0,
+                  "y": 160.0
+                }
+              },
+              {
+                "kind": "action",
+                "id": "assistant_logic_98a509cb37d0055cfbc8",
+                "payload": {
+                  "type": "navigate",
+                  "targetScreenId": "assistant_screen_74709a08f7d574b778ac"
+                },
+                "position": {
+                  "x": 544.0,
+                  "y": 160.0
+                }
+              }
+            ],
+            "edges": [
+              {
+                "id": "assistant_edge_8478c05ce36d9641ad28",
+                "fromNodeId": "assistant_logic_108937d1ac2cb05e1016",
+                "fromPort": "next",
+                "toNodeId": "assistant_logic_98a509cb37d0055cfbc8",
+                "toPort": "in"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "collections": [
+    {
+      "id": "assistant_collection_cc5a9c2a3012eeb9c19f",
+      "key": "tasks",
+      "name": "Tasks",
+      "identifier": {
+        "key": "taskId",
+        "type": "string",
+        "generation": "backend"
+      },
+      "fields": [
+        {
+          "id": "assistant_field_f572fadb5de68d6192b0",
+          "key": "title",
+          "label": "Title",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "assistant_field_c506f6aa5c34d442dc27",
+          "key": "description",
+          "label": "Description",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "assistant_field_1464b5a27b16256e67e5",
+          "key": "due_date",
+          "label": "Due date",
+          "type": "date",
+          "required": false
+        },
+        {
+          "id": "assistant_field_3c4c6456f54536a344f4",
+          "key": "completed",
+          "label": "Completed",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    }
+  ]
+}

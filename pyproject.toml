@@ -1,0 +1,104 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "novy-backend"
+version = "0.1.0"
+description = "Backend for the Novy no-code web application builder."
+readme = "README.md"
+requires-python = ">=3.13"
+license = { text = "Proprietary" }
+dependencies = [
+  "alembic==1.20.1",
+  "asyncpg==0.32.0",
+  "email-validator==2.3.0",
+  "fastapi==0.162.2",
+  "httpx==0.28.1",
+  "pillow==13.0.0",
+  "pgvector==0.5.1",
+  "pydantic==2.14.3",
+  "pydantic-settings==2.16.2",
+  "pyjwt[crypto]==2.10.1",
+  "pypdf==7.0.1",
+  "python-multipart==0.0.33",
+  "sqlalchemy[asyncio]==2.1.8",
+  "uvicorn[standard]==0.54.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "aiosqlite==0.22.1",
+  "asgi-lifespan==2.1.0",
+  "mypy==2.4.1",
+  "pytest==9.2.0",
+  "pytest-asyncio==1.4.1.post1",
+  "ruff==0.17.4",
+]
+vision = [
+  "cryptography==50.0.2",
+  "deepface==0.0.105",
+  "numpy==2.5.5",
+  "opencv-contrib-python-headless==5.0.0.93",
+  "torch==2.9.1",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"generator_template" = "generator_template"
+
+[tool.pytest.ini_options]
+minversion = "9.0"
+addopts = "-ra --strict-markers --strict-config"
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+  "unit: pure domain/application tests",
+  "api: FastAPI route and middleware tests",
+  "integration: PostgreSQL-backed repository and migration tests",
+  "contract: frontend DTO and manifest compatibility tests",
+  "generation: generated React application tests",
+]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+src = ["app", "tests"]
+
+[tool.ruff.lint]
+select = [
+  "E",
+  "F",
+  "I",
+  "UP",
+  "B",
+  "SIM",
+  "ASYNC",
+  "S",
+  "RUF",
+]
+ignore = [
+  "S101",  # pytest uses assert statements
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S105", "S106"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+warn_unreachable = true
+disallow_any_generics = true
+plugins = ["pydantic.mypy"]
+mypy_path = "app"
+exclude = ["migrations"]
+
+[[tool.mypy.overrides]]
+module = ["alembic.*"]
+ignore_missing_imports = true

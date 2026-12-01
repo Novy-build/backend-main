@@ -1,0 +1,1130 @@
+:root {
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family:
+    'Inter Variable',
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.novy-app {
+  min-height: 100vh;
+  background: var(--novy-canvas);
+  color: var(--novy-ink);
+}
+
+.novy-app-theme-light {
+  color-scheme: light;
+  --novy-canvas: #f5f6f8;
+  --novy-surface: #ffffff;
+  --novy-surface-subtle: #fafbfc;
+  --novy-hairline: #e5e6ea;
+  --novy-ink: #0e1013;
+  --novy-ink-muted: #565b66;
+  --novy-brand: #5551f2;
+  --novy-brand-soft: #eef0ff;
+  --novy-brand-ink: #4338ca;
+  --novy-radius: 0.375rem;
+  --novy-radius-panel: 0.625rem;
+}
+
+.novy-app-theme-dark {
+  color-scheme: dark;
+  --novy-canvas: #0b0d11;
+  --novy-surface: #15181e;
+  --novy-surface-subtle: #1a1e25;
+  --novy-hairline: #262a33;
+  --novy-ink: #eef0f4;
+  --novy-ink-muted: #aeb4c0;
+  --novy-brand: #6f6ffb;
+  --novy-brand-soft: #1e1f3d;
+  --novy-brand-ink: #c2c8ff;
+  --novy-radius: 0.375rem;
+  --novy-radius-panel: 0.625rem;
+}
+
+.novy-stage {
+  display: block;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 0;
+  background: var(--novy-surface);
+}
+
+.novy-screen {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: var(--novy-surface);
+  color: var(--novy-ink);
+}
+
+.novy-runtime-toast {
+  position: fixed;
+  z-index: 1000;
+  right: 20px;
+  bottom: 20px;
+  max-width: min(420px, calc(100vw - 40px));
+  border: 0;
+  border-radius: 10px;
+  background: #15181e;
+  color: #fff;
+  padding: 12px 16px;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 24%);
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.novy-screen-frame {
+  position: relative;
+  min-width: 0;
+}
+
+.novy-screen-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: top left;
+  overflow: hidden;
+}
+
+.novy-screen[data-project-type='website'],
+.novy-screen-content[data-project-type='website'] {
+  overflow: visible;
+}
+
+.novy-node {
+  position: absolute;
+  min-width: 0;
+  min-height: 0;
+  container-type: size;
+}
+
+.novy-node:is(
+  [data-node-type='button'],
+  [data-node-type='text'],
+  [data-node-type='icon'],
+  [data-node-type='input'],
+  [data-node-type='image'],
+  [data-node-type='checkbox'],
+  [data-node-type='radio'],
+  [data-node-type='switch'],
+  [data-node-type='dropdown'],
+  [data-node-type='slider'],
+  [data-node-type='progress'],
+  [data-node-type='divider'],
+  [data-node-type='camera'],
+  [data-node-type='file-input'],
+  [data-node-type='chat'],
+  [data-node-type='chart']
+) {
+  overflow: hidden;
+}
+
+.novy-node > *,
+.novy-node button,
+.novy-node input,
+.novy-node textarea,
+.novy-node select {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.novy-node p,
+.novy-node span,
+.novy-node label {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.novy-node[data-content-size='small'] {
+  font-size: 12px;
+}
+
+.novy-node[data-content-size='compact'] {
+  font-size: min(11px, 28cqh);
+  line-height: 1.1;
+}
+
+.novy-node[data-content-size='compact'] button,
+.novy-node[data-content-size='compact'] input,
+.novy-node[data-content-size='compact'] select,
+.novy-node[data-content-size='compact'] textarea {
+  min-height: 0;
+  /* Fill the authored node height; capping at 32px left a visible gap under buttons. */
+  max-height: 100%;
+  padding-block: 2px;
+  padding-inline: 6px;
+  font-size: min(12px, 30cqh);
+}
+
+.novy-node[data-content-size='compact'] .novy-field-label,
+.novy-node[data-content-size='compact'] .novy-file-input-help,
+.novy-node[data-content-size='compact'] .novy-listview-secondary {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@container (max-height: 52px) {
+  .novy-node .novy-field-label,
+  .novy-node .novy-file-input-help {
+    display: none;
+  }
+}
+
+@container (max-width: 180px) {
+  .novy-node .novy-button { padding-inline: 6px; }
+  .novy-node .novy-field-stack { gap: 2px; }
+  .novy-node .novy-listview-item { padding-inline: 6px; }
+  .novy-node .novy-chat-header,
+  .novy-node .novy-chat-messages,
+  .novy-node .novy-chat-composer { padding: 6px; }
+}
+
+@container (max-height: 150px) {
+  .novy-node .novy-chat-header { display: none; }
+  .novy-node .novy-chat-messages { gap: 4px; padding: 6px; }
+  .novy-node .novy-chat-composer { gap: 4px; padding: 4px; }
+}
+
+.novy-node-appearance * {
+  border-color: inherit !important;
+}
+
+.novy-node-background > * {
+  background-color: transparent !important;
+}
+
+.novy-node-radius > * {
+  border-radius: inherit !important;
+}
+
+.novy-container-fill {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--novy-hairline);
+  border-radius: var(--novy-radius);
+  background: var(--novy-surface);
+}
+
+.novy-gesture-fill {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.novy-linear-fill {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px dashed var(--novy-hairline);
+  border-radius: var(--novy-radius);
+  background: color-mix(in srgb, var(--novy-surface) 60%, transparent);
+}
+
+.novy-text {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.novy-text-display {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--novy-component-text, var(--novy-ink));
+}
+
+.novy-text-title {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--novy-component-text, var(--novy-ink));
+}
+
+.novy-text-body {
+  font-size: 14px;
+  color: var(--novy-component-text, var(--novy-ink-muted));
+}
+
+.novy-standalone-icon {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+}
+
+.novy-standalone-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.novy-button {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--novy-radius);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  transition:
+    background-color 120ms ease,
+    color 120ms ease,
+    border-color 120ms ease;
+}
+
+.novy-button-solid {
+  background: var(--novy-brand);
+  color: var(--novy-component-text, #ffffff);
+}
+
+.novy-button-outline {
+  border: 1px solid var(--novy-brand);
+  background: transparent;
+  color: var(--novy-component-text, var(--novy-brand));
+}
+
+.novy-button-text {
+  background: transparent;
+  color: var(--novy-component-text, var(--novy-brand));
+}
+
+.novy-button:focus-visible,
+.novy-input:focus-visible,
+.novy-select:focus-visible,
+.novy-slider:focus-visible,
+.novy-checkbox-input:focus-visible,
+.novy-radio-input:focus-visible,
+.novy-switch:focus-visible {
+  outline: 2px solid var(--novy-brand);
+  outline-offset: 2px;
+}
+
+.novy-button-content {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.novy-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.novy-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.novy-field-stack {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+.novy-field-label {
+  color: var(--novy-component-text, var(--novy-ink-muted));
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.novy-input,
+.novy-select {
+  width: 100%;
+  height: 36px;
+  border: 1px solid var(--novy-hairline);
+  border-radius: var(--novy-radius);
+  background: var(--novy-surface);
+  color: var(--novy-component-text, var(--novy-ink));
+  font-family: inherit;
+  font-size: 14px;
+  padding: 0 12px;
+  outline: none;
+}
+
+.novy-input::placeholder {
+  color: var(--novy-component-text, var(--novy-ink-muted));
+  opacity: .7;
+}
+
+.novy-action-menu {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.novy-action-menu-trigger {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--novy-radius);
+  background: transparent;
+  color: var(--novy-component-text, var(--novy-ink));
+  font-size: 24px;
+}
+
+.novy-action-menu-options {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 4px);
+  right: 0;
+  display: grid;
+  min-width: 160px;
+  overflow: hidden;
+  border: 1px solid var(--novy-hairline);
+  border-radius: var(--novy-radius);
+  background: var(--novy-surface);
+  box-shadow: 0 8px 24px rgb(14 16 19 / 14%);
+}
+
+.novy-action-menu-option {
+  border: 0;
+  background: transparent;
+  color: var(--novy-component-text, var(--novy-ink));
+  font: inherit;
+  padding: 8px 12px;
+  text-align: left;
+}
+
+.novy-action-menu-option:hover,
+.novy-action-menu-option:focus-visible {
+  background: var(--novy-menu-hover, var(--novy-canvas));
+  outline: none;
+}
+
+.novy-textarea {
+  height: 100%;
+  min-height: 72px;
+  padding: 8px 12px;
+  resize: none;
+}
+
+/* Field style variants. Geometry is set inline by the renderer; these classes
+   keep focus indication and shared transitions consistent. */
+.novy-field {
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease;
+}
+
+.novy-field:focus-visible {
+  outline: 2px solid var(--novy-brand, #5551f2);
+  outline-offset: 1px;
+}
+
+.novy-field-underline {
+  background: transparent;
+}
+
+.novy-field-filled {
+  background: var(--novy-surface-elevated, var(--novy-surface));
+}
+
+.novy-checkbox.novy-field,
+.novy-switch-row.novy-field {
+  border-radius: var(--novy-radius);
+  padding: 4px 8px;
+}
+
+.novy-chat-composer input.novy-field {
+  background: var(--novy-surface-elevated, var(--novy-surface));
+}
+
+.novy-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--novy-radius);
+}
+
+.novy-image.is-cover {
+  object-fit: cover;
+}
+
+.novy-image.is-contain {
+  object-fit: contain;
+}
+
+.novy-image-placeholder {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--novy-hairline);
+  border-radius: var(--novy-radius);
+  background: var(--novy-surface);
+  color: var(--novy-component-text, var(--novy-ink-muted));
+  font-size: 14px;
+}
+
+.novy-checkbox {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  gap: 8px;
+  color: var(--novy-component-text, var(--novy-ink));
+  font-size: 14px;
+}
+
+.novy-checkbox-input,
+.novy-radio-input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--novy-brand);
+}
+
+.novy-radio-stack {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+.novy-radio-options {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.novy-radio-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--novy-component-text, var(--novy-ink));
+  font-size: 14px;
+}
+
+.novy-switch-row {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.novy-switch-label {
+  color: var(--novy-component-text, var(--novy-ink));
+  font-size: 14px;
+}
+
+.novy-switch {
+  position: relative;
+  display: inline-flex;
+  width: 44px;
+  height: 24px;
+  flex: none;
+  align-items: center;
+  border: 0;
+  border-radius: 999px;
+  background: var(--novy-hairline);
+  transition: background-color 120ms ease;
+}
+
+.novy-switch.is-on {
+  background: var(--novy-brand);
+}
+
+.novy-switch-thumb {
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--novy-surface);
+  transition: transform 120ms ease;
+}
+
+.novy-switch.is-on .novy-switch-thumb {
+  transform: translateX(20px);
+}
+
+.novy-slider {
+  width: 100%;
+  accent-color: var(--novy-brand);
+}
+
+.novy-progress {
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--novy-hairline);
+}
+
+.novy-progress-fill {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--novy-brand);
+  transition: width 160ms ease;
+}
+
+.novy-progress-fill.is-indeterminate {
+  width: 33%;
+  animation: novy-pulse 1.4s ease-in-out infinite;
+}
+
+.novy-divider-horizontal {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+}
+
+.novy-divider-vertical {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  justify-content: center;
+}
+
+.novy-divider-line {
+  background: var(--novy-hairline);
+}
+
+.novy-chart,
+.novy-chart-empty {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--novy-hairline);
+  border-radius: var(--novy-radius);
+  background: var(--novy-surface);
+}
+
+.novy-chart-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-style: dashed;
+  color: var(--novy-component-text, var(--novy-ink-muted));
+  font-size: 13px;
+}
+
+.novy-chart-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.novy-chart-title {
+  fill: var(--novy-component-text, var(--novy-ink));
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.novy-chart-label {
+  fill: var(--novy-component-text, var(--novy-ink-muted));
+}
+
+.novy-chart-value {
+  fill: #ffffff;
+}
+
+.novy-camera-placeholder {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px dashed var(--novy-hairline);
+  border-radius: var(--novy-radius);
+  background: var(--novy-canvas);
+  color: var(--novy-component-text, var(--novy-ink-muted));
+  font-size: 14px;
+}
+
+.novy-camera-title {
+  font-weight: 500;
+}
+
+.novy-camera-error {
+  margin: 0;
+  color: var(--novy-component-text, #dc2626);
+  font-size: 12px;
+}
+
+.novy-camera-button {
+  width: auto;
+  min-height: 44px;
+  padding: 8px 14px;
+  font-size: 12px;
+}
+
+.novy-camera {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: var(--novy-radius);
+  background: #0e1013;
+  color: var(--novy-component-text, #ffffff);
+}
+
+.novy-camera-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.novy-camera-media.is-mirrored {
+  transform: scaleX(-1);
+}
+
+.novy-camera-media.is-hidden {
+  display: none;
+}
+
+.novy-camera-actions {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: auto;
+  padding: 8px;
+  background: rgb(14 16 19 / 70%);
+  font-size: 12px;
+}
+
+.novy-face-guide {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+}
+
+.novy-face-oval {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 38%;
+  min-width: 96px;
+  height: 78%;
+  border: 3px solid rgb(255 255 255 / 90%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 999px rgb(0 0 0 / 38%);
+  transform: translate(-50%, -50%);
+  transition: border-color 150ms ease;
+}
+
+.novy-face-oval.is-ready {
+  border-color: #34d399;
+}
+
+.novy-face-guidance {
+  position: absolute;
+  z-index: 3;
+  top: 8px;
+  right: 8px;
+  left: 8px;
+  margin: 0;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: rgb(14 16 19 / 82%);
+  color: var(--novy-component-text, #fff);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.novy-face-progress {
+  position: absolute;
+  right: 12px;
+  bottom: 52px;
+  left: 12px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 30%);
+}
+
+.novy-face-progress > div {
+  height: 100%;
+  border-radius: inherit;
+  background: #34d399;
+  transition: width 150ms linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .novy-face-oval,
+  .novy-face-progress > div {
+    transition: none;
+  }
+}
+
+.novy-listview {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--novy-hairline);
+  border-radius: var(--novy-radius);
+  background: var(--novy-surface);
+}
+
+.novy-listview-vertical {
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.novy-listview-horizontal {
+  flex-direction: row;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.novy-listview-no-scrollbar {
+  scrollbar-width: none;
+}
+
+.novy-listview-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.novy-listview-item {
+  position: relative;
+  flex: none;
+}
+
+.novy-listview-divider-top {
+  border-top: 1px solid var(--novy-hairline);
+}
+
+.novy-listview-divider-left {
+  border-left: 1px solid var(--novy-hairline);
+}
+
+.novy-listview-empty {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--novy-hairline);
+  border-radius: var(--novy-radius);
+  background: var(--novy-surface);
+  color: var(--novy-component-text, var(--novy-ink-muted));
+  font-size: 14px;
+}
+
+.novy-listview-fallback {
+  display: flex;
+  height: 100%;
+  min-height: 44px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 12px;
+  color: var(--novy-component-text, var(--novy-ink));
+  font-size: 14px;
+  text-align: left;
+}
+
+.novy-not-found {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px;
+  background: var(--novy-canvas);
+  color: var(--novy-ink);
+  text-align: center;
+}
+
+.novy-not-found h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.novy-not-found p {
+  margin: 0;
+  color: var(--novy-ink-muted);
+  font-size: 14px;
+}
+
+.novy-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes novy-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: translateX(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateX(200%);
+  }
+}
+.novy-file-input {
+  display: flex;
+  height: 100%;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: center;
+  border: 1px dashed var(--novy-border, #d9dce3);
+  border-radius: 10px;
+  padding: 14px 16px;
+  background: var(--novy-surface, #fff);
+}
+.novy-file-input-title { color: var(--novy-component-text, var(--novy-ink)); font-size: 14px; font-weight: 600; }
+.novy-file-input-help { margin-top: 4px; overflow: hidden; color: var(--novy-component-text, var(--novy-ink-muted)); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.novy-file-input input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+.novy-chat { display: flex; height: 100%; flex-direction: column; overflow: hidden; border: 1px solid var(--novy-border, #d9dce3); border-radius: 12px; background: var(--novy-surface, #fff); }
+.novy-chat-header { border-bottom: 1px solid var(--novy-border, #d9dce3); color: var(--novy-component-text, var(--novy-ink)); padding: 14px 16px; font-weight: 700; }
+.novy-chat-messages { display: flex; min-height: 0; flex: 1; flex-direction: column; gap: 10px; overflow-y: auto; padding: 14px; }
+.novy-chat-empty { margin: auto; color: var(--novy-component-text, var(--novy-ink-muted)); font-size: 13px; text-align: center; }
+.novy-chat-bubble { max-width: 85%; border-radius: 12px; padding: 10px 12px; font-size: 14px; }
+.novy-chat-bubble-user { align-self: flex-end; background: #3157d5; color: var(--novy-component-text, #fff); }
+.novy-chat-bubble-assistant { align-self: flex-start; background: #f1f3f7; color: var(--novy-component-text, var(--novy-app-text, #191b22)); }
+.novy-chat-citations { margin-top: 6px; font-size: 11px; opacity: .72; }
+.novy-chat-composer { display: flex; gap: 8px; border-top: 1px solid var(--novy-border, #d9dce3); padding: 12px; }
+.novy-chat-composer input { min-width: 0; flex: 1; border: 1px solid var(--novy-border, #d9dce3); border-radius: 8px; color: var(--novy-component-text, var(--novy-ink)); padding: 0 10px; }
+.novy-chat-composer input::placeholder { color: var(--novy-component-text, var(--novy-ink-muted)); opacity: .7; }
+.novy-chat-composer button { color: var(--novy-component-text, #fff); }
+.novy-chat-composer input:disabled, .novy-chat-composer button:disabled { cursor: wait; opacity: .65; }
+.novy-chat-thinking { display: flex; align-items: center; gap: 5px; min-height: 38px; }
+.novy-chat-thinking-dot { width: 6px; height: 6px; border-radius: 999px; background: #69707d; animation: novy-chat-thinking 1s ease-in-out infinite; }
+.novy-chat-thinking-dot:nth-child(2) { animation-delay: .14s; }
+.novy-chat-thinking-dot:nth-child(3) { animation-delay: .28s; }
+@keyframes novy-chat-thinking { 0%, 60%, 100% { transform: translateY(0); opacity: .45; } 30% { transform: translateY(-3px); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .novy-chat-thinking-dot { animation: none; opacity: .75; } }
+
+.novy-auth-backdrop {
+  position: fixed;
+  z-index: 1100;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgb(12 15 20 / 52%);
+  backdrop-filter: blur(2px);
+}
+
+.novy-auth-panel {
+  width: min(420px, 100%);
+  border: 1px solid var(--novy-border);
+  border-radius: var(--novy-radius-panel);
+  background: var(--novy-surface);
+  color: var(--novy-ink);
+  padding: 20px 22px;
+  box-shadow: 0 24px 64px rgb(0 0 0 / 28%);
+}
+
+.novy-auth-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.novy-auth-header h2 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.novy-auth-close {
+  border: 0;
+  background: transparent;
+  color: var(--novy-ink-muted);
+  cursor: pointer;
+  font-size: 22px;
+  line-height: 1;
+  padding: 0 2px;
+}
+
+.novy-auth-reason,
+.novy-auth-hint,
+.novy-auth-notice {
+  margin: 8px 0 0;
+  color: var(--novy-ink-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.novy-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.novy-auth-form label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.novy-auth-form input {
+  width: 100%;
+  border: 1px solid var(--novy-border);
+  border-radius: var(--novy-radius);
+  background: var(--novy-canvas);
+  color: var(--novy-ink);
+  font: inherit;
+  padding: 10px 12px;
+}
+
+.novy-auth-form input:focus-visible {
+  outline: 2px solid var(--novy-brand);
+  outline-offset: 1px;
+}
+
+.novy-auth-submit {
+  margin-top: 4px;
+  border: 0;
+  border-radius: var(--novy-radius);
+  background: var(--novy-brand);
+  color: var(--novy-brand-ink);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  padding: 10px 14px;
+}
+
+.novy-auth-submit:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.novy-auth-error {
+  margin: 0;
+  color: #b42318;
+  font-size: 13px;
+}
+
+.novy-auth-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.novy-auth-links button {
+  border: 0;
+  background: transparent;
+  color: var(--novy-brand);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  padding: 0;
+}
+
+.novy-auth-links button:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+.novy-account-badge {
+  position: fixed;
+  z-index: 900;
+  left: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(360px, calc(100vw - 32px));
+  border: 1px solid var(--novy-border);
+  border-radius: 999px;
+  background: var(--novy-surface);
+  color: var(--novy-ink-muted);
+  padding: 6px 8px 6px 14px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 14%);
+  font-size: 12px;
+}
+
+.novy-account-badge span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.novy-account-badge button {
+  border: 1px solid var(--novy-border);
+  border-radius: 999px;
+  background: var(--novy-canvas);
+  color: var(--novy-ink);
+  cursor: pointer;
+  font: inherit;
+  padding: 4px 10px;
+}

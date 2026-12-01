@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "referenceSummary": "A light-theme task manager board showing separate task list, task creation, and task detail mobile screens.",
+  "boardType": "multi-screen",
+  "frames": [
+    {
+      "key": "task_list",
+      "label": "Task list",
+      "sourceImageIndex": 0,
+      "bounds": { "x": 30, "y": 67, "width": 294, "height": 894 },
+      "inferredViewport": { "width": 390, "height": 844, "viewportClass": "mobile", "confidence": 0.96 },
+      "screenRole": "task-list",
+      "theme": "light",
+      "deviceChromeRegions": [
+        { "kind": "status-bar", "bounds": { "x": 48, "y": 84, "width": 254, "height": 31 }, "description": "Phone status bar", "confidence": 0.99 },
+        { "kind": "navigation-bar", "bounds": { "x": 123, "y": 931, "width": 90, "height": 8 }, "description": "Phone home indicator", "confidence": 0.99 }
+      ],
+      "annotationRegions": [],
+      "contentRegions": [
+        { "role": "header", "bounds": { "x": 48, "y": 133, "width": 244, "height": 121 }, "description": "Brand and task-list heading", "confidence": 0.96 },
+        { "role": "list", "bounds": { "x": 48, "y": 289, "width": 257, "height": 463 }, "description": "Four repeated task rows", "confidence": 0.99 },
+        { "role": "action", "bounds": { "x": 48, "y": 801, "width": 257, "height": 59 }, "description": "Primary new-task action", "confidence": 0.99 }
+      ],
+      "visibleText": [
+        { "text": "Your tasks", "bounds": { "x": 48, "y": 188, "width": 160, "height": 39 }, "role": "heading", "confidence": 0.99 },
+        { "text": "Plan the week", "bounds": { "x": 48, "y": 348, "width": 120, "height": 24 }, "role": "value", "confidence": 0.99 },
+        { "text": "+ New task", "bounds": { "x": 137, "y": 821, "width": 80, "height": 18 }, "role": "button", "confidence": 0.99 }
+      ],
+      "visibleControls": [
+        { "kind": "list-row", "bounds": { "x": 48, "y": 338, "width": 257, "height": 90 }, "label": "Plan the week", "state": "default", "confidence": 0.99 },
+        { "kind": "button", "bounds": { "x": 48, "y": 801, "width": 257, "height": 59 }, "label": "New task", "state": "default", "confidence": 0.99 }
+      ],
+      "repeatedPatterns": [
+        { "description": "Task title, supporting text, separator, and chevron", "bounds": { "x": 48, "y": 338, "width": 257, "height": 413 }, "count": 4, "confidence": 0.99 }
+      ]
+    },
+    {
+      "key": "task_create",
+      "label": "New task",
+      "sourceImageIndex": 0,
+      "bounds": { "x": 359, "y": 67, "width": 293, "height": 894 },
+      "inferredViewport": { "width": 390, "height": 844, "viewportClass": "mobile", "confidence": 0.96 },
+      "screenRole": "task-create",
+      "theme": "light",
+      "deviceChromeRegions": [
+        { "kind": "status-bar", "bounds": { "x": 376, "y": 84, "width": 254, "height": 31 }, "description": "Phone status bar", "confidence": 0.99 },
+        { "kind": "navigation-bar", "bounds": { "x": 451, "y": 931, "width": 90, "height": 8 }, "description": "Phone home indicator", "confidence": 0.99 }
+      ],
+      "annotationRegions": [],
+      "contentRegions": [
+        { "role": "header", "bounds": { "x": 376, "y": 133, "width": 240, "height": 110 }, "description": "Back navigation and form heading", "confidence": 0.98 },
+        { "role": "form", "bounds": { "x": 376, "y": 295, "width": 258, "height": 361 }, "description": "Title and description fields", "confidence": 0.99 },
+        { "role": "action", "bounds": { "x": 376, "y": 800, "width": 258, "height": 60 }, "description": "Primary save action", "confidence": 0.99 }
+      ],
+      "visibleText": [
+        { "text": "New task", "bounds": { "x": 376, "y": 184, "width": 130, "height": 39 }, "role": "heading", "confidence": 0.99 },
+        { "text": "What needs to get done?", "bounds": { "x": 390, "y": 338, "width": 180, "height": 20 }, "role": "label", "confidence": 0.99 },
+        { "text": "Save task", "bounds": { "x": 475, "y": 822, "width": 60, "height": 18 }, "role": "button", "confidence": 0.99 }
+      ],
+      "visibleControls": [
+        { "kind": "text-input", "bounds": { "x": 376, "y": 320, "width": 258, "height": 65 }, "label": "Title", "state": "empty", "confidence": 0.99 },
+        { "kind": "textarea", "bounds": { "x": 376, "y": 438, "width": 258, "height": 217 }, "label": "Description", "state": "empty", "confidence": 0.99 },
+        { "kind": "button", "bounds": { "x": 376, "y": 800, "width": 258, "height": 60 }, "label": "Save task", "state": "default", "confidence": 0.99 }
+      ],
+      "repeatedPatterns": []
+    },
+    {
+      "key": "task_detail",
+      "label": "Task details",
+      "sourceImageIndex": 0,
+      "bounds": { "x": 688, "y": 67, "width": 293, "height": 894 },
+      "inferredViewport": { "width": 390, "height": 844, "viewportClass": "mobile", "confidence": 0.96 },
+      "screenRole": "task-detail",
+      "theme": "light",
+      "deviceChromeRegions": [
+        { "kind": "status-bar", "bounds": { "x": 705, "y": 84, "width": 254, "height": 31 }, "description": "Phone status bar", "confidence": 0.99 },
+        { "kind": "navigation-bar", "bounds": { "x": 780, "y": 931, "width": 90, "height": 8 }, "description": "Phone home indicator", "confidence": 0.99 }
+      ],
+      "annotationRegions": [],
+      "contentRegions": [
+        { "role": "header", "bounds": { "x": 705, "y": 133, "width": 240, "height": 110 }, "description": "Back navigation and detail heading", "confidence": 0.98 },
+        { "role": "content", "bounds": { "x": 705, "y": 295, "width": 258, "height": 330 }, "description": "Task title and description", "confidence": 0.99 },
+        { "role": "action", "bounds": { "x": 705, "y": 800, "width": 258, "height": 60 }, "description": "Secondary return action", "confidence": 0.99 }
+      ],
+      "visibleText": [
+        { "text": "Task details", "bounds": { "x": 705, "y": 184, "width": 160, "height": 39 }, "role": "heading", "confidence": 0.99 },
+        { "text": "Plan the week", "bounds": { "x": 705, "y": 330, "width": 180, "height": 34 }, "role": "value", "confidence": 0.99 },
+        { "text": "Back to tasks", "bounds": { "x": 803, "y": 822, "width": 70, "height": 18 }, "role": "button", "confidence": 0.99 }
+      ],
+      "visibleControls": [
+        { "kind": "button", "bounds": { "x": 705, "y": 800, "width": 258, "height": 60 }, "label": "Back to tasks", "state": "default", "confidence": 0.99 }
+      ],
+      "repeatedPatterns": []
+    }
+  ],
+  "annotations": [
+    { "kind": "board-label", "bounds": { "x": 30, "y": 18, "width": 130, "height": 32 }, "text": "Home · Light", "confidence": 0.99, "sourceImageIndex": 0, "relatedFrameKeys": ["task_list"] },
+    { "kind": "board-label", "bounds": { "x": 359, "y": 18, "width": 150, "height": 32 }, "text": "Add task · Light", "confidence": 0.99, "sourceImageIndex": 0, "relatedFrameKeys": ["task_create"] },
+    { "kind": "board-label", "bounds": { "x": 688, "y": 18, "width": 180, "height": 32 }, "text": "Task details · Light", "confidence": 0.99, "sourceImageIndex": 0, "relatedFrameKeys": ["task_detail"] }
+  ],
+  "globalVisualEvidence": {
+    "styleKeywords": ["minimal", "monochrome", "editorial", "compact"],
+    "dominantColors": ["#FFFFFF", "#111111", "#666666"],
+    "typographyEvidence": ["Bold sans-serif display headings", "Small uppercase field labels"],
+    "spacingEvidence": ["Consistent narrow page margins", "Large vertical separation before actions"],
+    "iconEvidence": ["Outline arrows and chevrons"],
+    "sharedPatterns": ["Phone status and navigation chrome", "Rounded full-width actions", "Left-aligned content"]
+  },
+  "confidence": 0.97,
+  "ambiguities": [
+    { "topic": "Task completion", "description": "No visible control demonstrates how a task is marked complete.", "affectedFrameKeys": ["task_list", "task_detail"], "confidence": 0.88 }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "fixtureId": "task-board-reference",
+  "recordedAt": "2026-11-24T00:00:00Z",
+  "pipelineVersion": 1,
+  "projectSchemaVersion": 14,
+  "manifestVersion": 2,
+  "layoutVersion": 2,
+  "providerId": "recorded-baseline",
+  "modelId": "v1-deterministic-compiler",
+  "status": "review-incomplete",
+  "overallScore": 0,
+  "categoryScores": {
+    "productCompleteness": 0,
+    "composition": 0,
+    "alignmentAndSpacing": 0,
+    "typographyAndHierarchy": 0,
+    "componentProportionsAndStates": 0,
+    "colorSurfacesAndIcons": 0,
+    "responsiveStrategy": 0,
+    "referenceFidelity": 0
+  },
+  "issueCounts": {
+    "deterministic": 0,
+    "severe": 0,
+    "repairable": 0,
+    "unsupported": 6
+  },
+  "stageDurationsMs": {
+    "referenceAnalysis": 0,
+    "designIntent": 0,
+    "feasibility": 0,
+    "blueprint": 0,
+    "compilation": 0,
+    "deterministicVerification": 0,
+    "visualCritique": 0,
+    "repair": 0,
+    "total": 0
+  },
+  "repairCount": 0,
+  "referenceCount": 1,
+  "referenceBytes": 50223,
+  "referencePixels": 572286
+}

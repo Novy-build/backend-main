@@ -1,0 +1,19 @@
+{
+  "fixtureId": "task-board-reference",
+  "purpose": "Human-authored baseline expectations, not model analysis output",
+  "boardType": "multi-screen",
+  "expectedFrameCount": 3,
+  "expectedScreenRoles": ["task-list", "task-create", "task-detail"],
+  "expectedTheme": "light",
+  "excludeFromAppContent": ["board-labels", "device-chrome"],
+  "genericCapabilities": [
+    "frame-segmentation",
+    "theme-inference",
+    "seed-data",
+    "repeated-rows",
+    "record-routes",
+    "bottom-anchoring",
+    "typography",
+    "compact-responsive-layout"
+  ]
+}
